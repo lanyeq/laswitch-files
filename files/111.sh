@@ -1,0 +1,106 @@
+#!/system/bin/sh
+# TG频道 @Cycle1337 | 禁止二改
+# AI内核使用默认死妈，到处搞死人bot打广告就算了，你狗辛爹开源个啥你就偷个啥，真是活不起了
+
+# 游戏包名列表
+PACKAGES="com.tencent.tmgp.dfm com.proxima.dfm com.garena.game.df"
+
+# 清理每个游戏包的数据
+for PKG in $PACKAGES; do
+    echo "清理包名: $PKG"
+
+    rm -rf /storage/emulated/*/"Android/data/$PKG/files"
+    rm -rf /storage/emulated/*/"Android/data/$PKG/cache"
+    rm -rf /storage/emulated/*/"Android/data/$PKG/sdcard"
+
+    rm -rf /data/user/*/"$PKG/app_crashrecord"
+    rm -rf /data/user/*/"$PKG/app_crashSight"
+    rm -rf /data/user/*/"$PKG/app_dex"
+    rm -rf /data/user/*/"$PKG/app_midaslib_0"
+    rm -rf /data/user/*/"$PKG/app_midaslib_1"
+    rm -rf /data/user/*/"$PKG/app_midasodex"
+    rm -rf /data/user/*/"$PKG/app_midasplugins"
+    rm -rf /data/user/*/"$PKG/app_tbs"
+    rm -rf /data/user/*/"$PKG/app_tbs_64"
+    rm -rf /data/user/*/"$PKG/app_texturespp_tbs_64"
+    rm -rf /data/user/*/"$PKG/app_tbs_common_share"
+    rm -rf /data/user/*/"$PKG/app_textures"
+    rm -rf /data/user/*/"$PKG/app_turingdfp"
+    rm -rf /data/user/*/"$PKG/app_turingfd"
+    rm -rf /data/user/*/"$PKG/app_turingsmi"
+    rm -rf /data/user/*/"$PKG/app_webview"
+    rm -rf /data/user/*/"$PKG/app_x5webview"
+    rm -rf /data/user/*/"$PKG/app_databases"
+    rm -rf /data/user/*/"$PKG/app_msdk"
+    rm -rf /data/user/*/"$PKG/app_cn.wsds.sdk.game.data"
+    rm -rf /data/user/*/"$PKG/app_lib"
+    rm -rf /data/user/*/"$PKG/cache"
+    rm -rf /data/user/*/"$PKG/code_cache"
+    rm -rf /data/user/*/"$PKG/databases"
+    rm -rf /data/user/*/"$PKG/filescommonCache"
+    rm -rf /data/user/*/"$PKG/shared_prefs"
+    
+    rm -rf /data/user/*/"$PKG/files/app"
+    rm -rf /data/user/*/"$PKG/files/beacon"
+    rm -rf /data/user/*/"$PKG/files/com.gcloudsdk.gcloud.gvoice"
+    rm -rf /data/user/*/"$PKG/files/data"
+    rm -rf /data/user/*/"$PKG/files/live_log"
+    rm -rf /data/user/*/"$PKG/files/popup"
+    rm -rf /data/user/*/"$PKG/files/tbs"
+    rm -rf /data/user/*/"$PKG/files/qm"
+    rm -rf /data/user/*/"$PKG/files/tdm_tmp"
+    rm -rf /data/user/*/"$PKG/files/wupSCache"
+    rm -rf /data/user/*/"$PKG/files/apm_qcc_finally"
+    rm -rf /data/user/*/"$PKG/files/apm_qcc"
+    rm -rf /data/user/*/"$PKG/files/apm_qcc_preonce"
+    rm -rf /data/user/*/"$PKG/files/apm_qcc_preonce_cache"
+    rm -rf /data/user/*/"$PKG/files/hawk_data"
+    rm -rf /data/user/*/"$PKG/files/itop_login.txt"
+    rm -rf /data/user/*/"$PKG/files/jwt_token.txt"
+    rm -rf /data/user/*/"$PKG/files/MSDK.mmap3"
+    rm -rf /data/user/*/"$PKG/files/GPMSDK.mmap3"
+    rm -rf /data/user/*/"$PKG/files/com.tencent.tdm.qimei.sdk.QimeiSDK"
+    rm -rf /data/user/*/"$PKG/files/com.tencent.tbs.qimei.sdk.QimeiSDK"
+    rm -rf /data/user/*/"$PKG/files/com.tencent.qimei.sdk.QimeiSDK"
+    rm -rf /data/user/*/"$PKG/files/com.tencent.open.config.json.1110543085"
+    rm -rf /data/user/*/"$PKG/files/.iii"
+    rm -rf /data/user/*/"$PKG/files/.system_android_l2"
+    rm -rf /data/user/*/"$PKG/files/.sys"
+    rm -rf /data/user/*/"$PKG/files/ace_shell_di.dat"
+    rm -rf /data/user/*/"$PKG/files/libwbsafeedit_64.so"
+    rm -rf /data/user/*/"$PKG/files/login-identifier.txt"
+    rm -rf /data/user/*/"$PKG/files/tdm_counter"
+    rm -rf /data/user/*/"$PKG/files/tdm_track.dat"
+    rm -rf /data/user/*/"$PKG/files/TRI_CM_AUDIT"
+    rm -rf /data/user/*/"$PKG/files/tri_init"
+    rm -rf /data/user/*/"$PKG/files/web_ticket.txt"
+    rm -rf /data/user/*/"$PKG/files/perfsight"
+    rm -rf /data/user/*/"$PKG/files/shell_cache"
+    rm -rf /data/user/*/"$PKG/files/ano_tmp"
+    rm -rf /data/user/*/"$PKG/files/com.tencent.tmgp.dfm_core_godcmd_history"
+
+    rm -rf /data/user/*/"$PKG/files/UE4Game/DeltaForce/Manifest_UFSFiles_Android.txt"
+    rm -rf /data/user/*/"$PKG/files/UE4Game/DeltaForce/DeltaForce/Saved/Puffer/puffer_file_info.df"
+    rm -rf /data/user/*/"$PKG/files/UE4Game/DeltaForce/DeltaForce/Saved/Puffer/LiteMultiModuleInfo.ini"
+    rm -rf /data/user/*/"$PKG/files/UE4Game/DeltaForce/DeltaForce/Saved/Puffer/LiteModuleInfo.ini"
+    rm -rf /data/user/*/"$PKG/files/UE4Game/DeltaForce/DeltaForce/Saved/Puffer/puffer_temp"
+    rm -rf /data/user/*/"$PKG/files/UE4Game/DeltaForce/DeltaForce/Intermediate"
+    rm -rf /data/user/*/"$PKG/files/UE4Game/DeltaForce/DeltaForce/Saved/Gamelet/logs"
+    
+    echo "包名 $PKG 清理完成"
+done
+
+# 优化inotify参数
+echo 16384 > /proc/sys/fs/inotify/max_queued_events
+echo 128 > /proc/sys/fs/inotify/max_user_instances
+echo 8192 > /proc/sys/fs/inotify/max_user_watches
+
+echo "========================================"
+echo "所有游戏数据已清理完成"
+echo "清理的包名:"
+echo "  - com.tencent.tmgp.dfm"
+echo "  - com.proxima.dfm"
+echo "  - com.garena.game.df"
+echo ""
+echo "TG频道 @Cycle1337 | 禁止二改"
+echo "========================================"
