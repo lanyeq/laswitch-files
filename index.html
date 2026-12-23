@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文件共享</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--fg:#1f2430;--muted:#667085;--border:#e4e7ec;--accent:#155eef;--accent-fg:#fff;--warn:#b54708;--warn-bg:#fffaeb;--warn-border:#fedf89}
+body.dark{--bg:#101828;--card:#1d2939;--fg:#f2f4f7;--muted:#98a2b3;--border:#344054;--accent:#3b82f6;--accent-fg:#fff;--warn:#fdb022;--warn-bg:#2c1d0b;--warn-border:#7a4b0b}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:14px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:20px;font-weight:600;margin:0;flex:1}
+.sub{color:var(--muted);font-size:12px;width:100%}
+button,input{font:inherit}
+input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--fg);outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.theme{flex:none;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;font-weight:600;margin:0 0 10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}
+.row:first-of-type{border-top:0}
+.name{flex:1;min-width:0;word-break:break-all}
+.name b{font-weight:500}
+.meta{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.dl{flex:none;padding:7px 12px;border-radius:8px;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-size:13px}
+.dl.off{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-border)}
+.empty{color:var(--muted);padding:18px 0;text-align:center}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:20px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>文件共享</h1>
+<button class="theme" id="themeBtn">切换主题</button>
+<div class="sub">共 <span id="cnt">0</span> 个可下载文件 · 手机浏览器直接打开即可下载</div>
+</header>
+<div class="bar"><input type="text" id="q" placeholder="搜索文件名..." autocomplete="off"></div>
+<div class="card"><h2>直接下载</h2><div id="list"></div></div>
+<div class="card" id="bigCard"><h2>大文件（超过 25 MB，点击直接下载）</h2><div id="bigList"></div></div>
+<footer>静态托管 · 无需电脑开机</footer>
+</div>
+<script>
+var FILES = [{"name": "111.sh", "rel": "111.sh", "dir": "", "size": 4851, "mtime": "2026-08-06"}, {"name": "base.apk", "rel": "base.apk", "dir": "", "size": 12148312, "mtime": "2026-08-06"}, {"name": "keybox.sh", "rel": "keybox.sh", "dir": "", "size": 13438, "mtime": "2026-08-09"}, {"name": "LinYu过电报验证(3).sh", "rel": "LinYu过电报验证(3).sh", "dir": "", "size": 843, "mtime": "2026-08-17"}, {"name": "rcq1.5.4.zip", "rel": "rcq1.5.4.zip", "dir": "", "size": 14710, "mtime": "2026-08-06"}, {"name": "Zygisk-Next-1.4.5-836-b13d58a-release.zip", "rel": "Zygisk-Next-1.4.5-836-b13d58a-release.zip", "dir": "", "size": 7365185, "mtime": "2026-08-27"}, {"name": ".zer0daylab.config.ini", "rel": "bp/.zer0daylab.config.ini", "dir": "bp", "size": 63, "mtime": "2026-11-11"}, {"name": "Burp Suite.der", "rel": "bp/Burp Suite.der", "dir": "bp", "size": 939, "mtime": "2026-11-11"}, {"name": "burploader.jar", "rel": "bp/burploader.jar", "dir": "bp", "size": 30192, "mtime": "2023-01-18"}, {"name": "hanhua.bat", "rel": "bp/hanhua.bat", "dir": "bp", "size": 69, "mtime": "2026-11-11"}, {"name": "Audit PatchV0.2.zip", "rel": "裸奔环境模块/Audit PatchV0.2.zip", "dir": "裸奔环境模块", "size": 207759, "mtime": "2026-09-04"}, {"name": "LSPosed-v2.1.1-7790-release.zip", "rel": "裸奔环境模块/LSPosed-v2.1.1-7790-release.zip", "dir": "裸奔环境模块", "size": 5803220, "mtime": "2026-09-04"}, {"name": "Magisk-🔀Serialno 随机修改.zip", "rel": "裸奔环境模块/Magisk-🔀Serialno 随机修改.zip", "dir": "裸奔环境模块", "size": 1920826, "mtime": "2026-09-04"}, {"name": "NeoZygiskV2.4.zip", "rel": "裸奔环境模块/NeoZygiskV2.4.zip", "dir": "裸奔环境模块", "size": 2401208, "mtime": "2026-09-04"}, {"name": "Play Integrity FixV4.7.1.zip", "rel": "裸奔环境模块/Play Integrity FixV4.7.1.zip", "dir": "裸奔环境模块", "size": 660329, "mtime": "2026-09-04"}, {"name": "SELinux恢复(全自动🔄)2.0.zip", "rel": "裸奔环境模块/SELinux恢复(全自动🔄)2.0.zip", "dir": "裸奔环境模块", "size": 6603, "mtime": "2026-09-04"}, {"name": "Shamiko_Service补全.zip", "rel": "裸奔环境模块/Shamiko_Service补全.zip", "dir": "裸奔环境模块", "size": 2254, "mtime": "2026-09-04"}, {"name": "TEESimulator-RS-v6.0.1-318-Release.zip", "rel": "裸奔环境模块/TEESimulator-RS-v6.0.1-318-Release.zip", "dir": "裸奔环境模块", "size": 2672237, "mtime": "2026-09-04"}, {"name": "Tenc🎮 游戏优化助手.zip", "rel": "裸奔环境模块/Tenc🎮 游戏优化助手.zip", "dir": "裸奔环境模块", "size": 90448, "mtime": "2026-09-04"}, {"name": "Tricky Addon EnhancedV5.53.1.zip", "rel": "裸奔环境模块/Tricky Addon EnhancedV5.53.1.zip", "dir": "裸奔环境模块", "size": 11346217, "mtime": "2026-09-04"}];
+var BIG = [{"name": "Burp Suit.zip", "rel": "Burp Suit.zip", "dir": "", "size": 837827373, "mtime": "2026-11-11"}, {"name": "burpsuite_pro_v2025.9.5.jar", "rel": "bp/burpsuite_pro_v2025.9.5.jar", "dir": "bp", "size": 622538385, "mtime": "2025-10-18"}, {"name": "444.zip", "rel": "444.zip", "dir": "", "size": 228274486, "mtime": "2026-11-18"}, {"name": "HLXY_local_unsigned.apk", "rel": "HLXY_local_unsigned.apk", "dir": "", "size": 227876581, "mtime": "2026-11-24"}, {"name": "jdk-24.0.2_windows-x64_bin.exe", "rel": "bp/jdk-24.0.2_windows-x64_bin.exe", "dir": "bp", "size": 215858288, "mtime": "2025-10-18"}, {"name": "yuyan(3).zip", "rel": "yuyan(3).zip", "dir": "", "size": 149012869, "mtime": "2026-08-27"}, {"name": "TM_13.4.1-QTMod_v1.0.4.apk", "rel": "TM_13.4.1-QTMod_v1.0.4.apk", "dir": "", "size": 107525745, "mtime": "2026-12-06"}, {"name": "adb.zip", "rel": "adb.zip", "dir": "", "size": 86261170, "mtime": "2026-08-09"}, {"name": "Telegram_10.13.1.apk", "rel": "Telegram_10.13.1.apk", "dir": "", "size": 41694810, "mtime": "2026-08-06"}];
+var LINKS = {};
+function fmt(n){var u=['B','KB','MB','GB'];for(var i=0;i<u.length;i++){if(n<1024)return n.toFixed(1)+' '+u[i];n/=1024}return n.toFixed(1)+' TB'}
+function enc(p){return p.split('/').map(encodeURIComponent).join('/')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function render(){
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  var a=FILES.filter(function(f){return f.name.toLowerCase().indexOf(q)>=0});
+  var b=BIG.filter(function(f){return f.name.toLowerCase().indexOf(q)>=0});
+  document.getElementById('cnt').textContent=a.length;
+  document.getElementById('list').innerHTML=a.length?a.map(function(f){
+    return '<div class="row"><div class="name"><b>'+esc(f.name)+'</b><span class="meta">'+(f.dir?esc(f.dir)+' / ':'')+fmt(f.size)+' · '+esc(f.mtime)+'</span></div><a class="dl" href="files/'+enc(f.rel)+'" download>下载</a></div>';
+  }).join(''):'<div class="empty">没有匹配的文件</div>';
+  document.getElementById('bigCard').style.display=b.length?'':'none';
+  document.getElementById('bigList').innerHTML=b.map(function(f){
+    var link=LINKS[f.name]||LINKS[f.rel];
+    return '<div class="row"><div class="name"><b>'+esc(f.name)+'</b><span class="meta">'+fmt(f.size)+' · '+esc(f.mtime)+'</span></div>'+(link?'<a class="dl" href="'+esc(link)+'" download>直接下载</a>':'<span class="dl off">待配置直链</span>')+'</div>';
+  }).join('');
+}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('themeBtn').addEventListener('click',function(){
+  var d=document.body.classList.toggle('dark');
+  localStorage.setItem('theme',d?'dark':'light');
+});
+if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');
+render();
+</script>
+</body>
+</html>
